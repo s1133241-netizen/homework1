@@ -1,0 +1,232 @@
+:root {
+  --bg-top: #9ad7f4;
+  --bg-bottom: #fff0b3;
+  --panel: rgba(10, 33, 53, 0.72);
+  --panel-border: rgba(255, 255, 255, 0.18);
+  --text: #f7fbff;
+  --muted: rgba(247, 251, 255, 0.75);
+  --accent: #ffb703;
+  --accent-strong: #fb8500;
+  --shadow: rgba(17, 36, 56, 0.24);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  font-family: "Bahnschrift", "Trebuchet MS", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.45), transparent 30%),
+    linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  border-radius: 999px;
+  pointer-events: none;
+  filter: blur(8px);
+}
+
+body::before {
+  width: 220px;
+  height: 220px;
+  top: 6%;
+  left: 10%;
+  background: rgba(255, 255, 255, 0.32);
+}
+
+body::after {
+  width: 300px;
+  height: 300px;
+  right: 6%;
+  bottom: 8%;
+  background: rgba(255, 183, 3, 0.18);
+}
+
+.game-shell {
+  width: min(100%, 520px);
+  display: grid;
+  gap: 18px;
+}
+
+.hud,
+.tips {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.hud > div,
+.tips {
+  padding: 14px 18px;
+  border: 1px solid var(--panel-border);
+  border-radius: 20px;
+  background: var(--panel);
+  box-shadow: 0 18px 40px var(--shadow);
+  backdrop-filter: blur(12px);
+}
+
+.hud > div {
+  flex: 1;
+}
+
+.audio-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.label,
+.value,
+.eyebrow,
+.description,
+h1 {
+  margin: 0;
+}
+
+.label,
+.tips,
+.eyebrow,
+.description {
+  color: var(--muted);
+}
+
+.label,
+.eyebrow {
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.value {
+  margin-top: 6px;
+  font-size: 2rem;
+  font-weight: 700;
+  color: white;
+}
+
+.stage-wrap {
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 28px 60px rgba(17, 36, 56, 0.28);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: linear-gradient(180deg, #8bd3f7 0%, #dff7ff 70%, #f8d37d 70%, #f1c15f 100%);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: linear-gradient(180deg, rgba(12, 31, 46, 0.16), rgba(12, 31, 46, 0.52));
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.panel {
+  width: min(100%, 320px);
+  padding: 28px;
+  border-radius: 24px;
+  background: rgba(9, 27, 43, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  text-align: center;
+  box-shadow: 0 18px 50px rgba(7, 20, 31, 0.28);
+}
+
+h1 {
+  margin-top: 6px;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  line-height: 1;
+}
+
+.description {
+  margin-top: 14px;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+button {
+  margin-top: 22px;
+  border: 0;
+  border-radius: 999px;
+  padding: 14px 22px;
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #10212d;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+  box-shadow: 0 14px 30px rgba(251, 133, 0, 0.28);
+}
+
+button:hover,
+button:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 36px rgba(251, 133, 0, 0.34);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+.sound-toggle {
+  margin-top: 0;
+  width: auto;
+  min-width: 92px;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  box-shadow: 0 10px 20px rgba(251, 133, 0, 0.24);
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 14px;
+  }
+
+  .hud,
+  .tips {
+    gap: 10px;
+  }
+
+  .hud {
+    flex-wrap: wrap;
+  }
+
+  .hud > div,
+  .tips {
+    padding: 12px 14px;
+  }
+
+  .hud > div {
+    min-width: calc(50% - 5px);
+  }
+
+  .value {
+    font-size: 1.7rem;
+  }
+
+  .tips {
+    flex-direction: column;
+  }
+}

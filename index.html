@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>飛翔的小鳥</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <section class="hud">
+      <div>
+        <p class="label">目前分數</p>
+        <p class="value" id="score">0</p>
+      </div>
+      <div>
+        <p class="label">最佳紀錄</p>
+        <p class="value" id="bestScore">0</p>
+      </div>
+      <div class="audio-box">
+        <p class="label">音效</p>
+        <button id="soundToggle" class="sound-toggle" type="button" aria-pressed="false">開啟</button>
+      </div>
+    </section>
+
+    <section class="stage-wrap">
+      <canvas id="game" width="420" height="680" aria-label="飛翔的小鳥遊戲畫面"></canvas>
+
+      <div class="overlay" id="overlay">
+        <div class="panel">
+          <p class="eyebrow">Sky Sprint</p>
+          <h1>飛翔的小鳥</h1>
+          <p class="description" id="message">點擊、空白鍵或向上鍵，讓小鳥穿過管道。</p>
+          <button id="startButton" type="button">開始遊戲</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="tips">
+      <span>操作：點擊 / 空白鍵 / ↑</span>
+      <span>規則：撞到管道或地面就結束</span>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
